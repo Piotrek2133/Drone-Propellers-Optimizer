@@ -1,0 +1,163 @@
+/* Global styles */
+body {
+    font-family: 'Roboto', Arial, sans-serif;
+    background: linear-gradient(135deg, #6a11cb, #2575fc);
+    margin: 0;
+    padding: 0;
+    color: #fff;
+}
+
+h1 {
+    color: #ffdd57;
+    text-align: center;
+    font-size: 3.5em; /* Slightly larger */
+    margin: 0.5em 0;
+}
+
+p {
+    text-align: center;
+    font-size: 1.5em; /* Increased font size */
+    margin: 0.5em 0;
+}
+
+.container {
+    max-width: 800px;
+    margin: 50px auto;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 30px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    border-radius: 12px;
+    backdrop-filter: blur(10px);
+    text-align: center;
+}
+
+/* Buttons */
+button {
+    background: linear-gradient(90deg, #ff8c42, #ffdd57);
+    border: none;
+    color: #000;
+    padding: 12px 25px;
+    font-size: 1.2em; /* Slightly larger */
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    margin: 15px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+/* Links */
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 0.9em;
+    opacity: 0.8;
+}
+
+/* Festive background for About subsection */
+.subpage2 {
+    background: url('/static/christmas-bg.jpg') no-repeat center center fixed;
+    background-size: cover;
+    color: #fff;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.6);
+}
+
+/* Snow animation */
+@keyframes snow {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(800px); opacity: 0; }
+}
+
+.snowflake {
+    position: fixed;
+    top: -10px;
+    color: white;
+    font-size: 1.8em; /* Slightly larger snowflakes */
+    animation: snow 10s linear infinite;
+    pointer-events: none;
+}
+
+/* Customize snowflake styles */
+.snowflake:nth-child(odd) {
+    animation-duration: 12s; 
+    font-size: 2em; /* Larger for odd snowflakes */
+}
+.snowflake:nth-child(even) {
+    animation-duration: 10s;
+}
+
+/* General styling for all images */
+.tree {
+    position: absolute; /* Allows precise positioning */
+    animation: float 10s ease-in-out infinite; /* Floating animation */
+    transform: scale(3.5); /* Fixed size for all images */
+}
+
+/* Specific positioning for each image */
+.tree1 {
+    bottom: 20%; /* Near the bottom-left */
+    left: 5%; /* Towards the left side */
+    z-index: 1; /* Layer priority */
+}
+
+.tree2 {
+    bottom: 25%; /* Higher than tree1 */
+    left: 40%; /* Slightly to the center-left */
+    z-index: 2; /* Different layer */
+}
+
+.santa1 {
+    bottom: 15%; /* Near the bottom-right */
+    right: 35%; /* Slightly to the center-right */
+    z-index: 3; /* On top */
+    height: 800px;
+}
+
+.santa2 {
+    bottom: 30%; /* Higher than santa1 */
+    right: 5%; /* Towards the far right */
+    z-index: 2; /* Slightly behind santa1 */
+}
+
+/* Floating Animation */
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+
+
+/* Improved Snowflake Randomization */
+@keyframes snowflake-float {
+    0% {
+        transform: translateY(0) translateX(0);
+    }
+    50% {
+        transform: translateY(400px) translateX(15px);
+    }
+    100% {
+        transform: translateY(800px) translateX(-15px);
+    }
+}
+
+.snowflake {
+    animation: snowflake-float 8s linear infinite;
+}
